@@ -11,7 +11,7 @@
 <style>
 :root{--p:#0E7C86;--dark:#073B4C;--a:#FFB703;--warm:#FF6B35;--palm:#2A9D8F;--sand:#FFF7E8;--sky:#D9F2F0;--ink:#102A33}
 *{box-sizing:border-box}
-body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-weight:400;background:var(--sand);color:var(--ink);line-height:1.8}
+body{margin:0;overflow-x:hidden;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-weight:400;background:var(--sand);color:var(--ink);line-height:1.8}
 h1,h2{font-family:Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:800;line-height:1.35;margin:0}
 b,label,button,.chip{font-weight:600}
 .top{background:linear-gradient(135deg,#073B4C,#0E7C86 55%,#2A9D8F);color:#fff;text-align:center;padding:22px 16px 0;border-radius:0 0 28px 28px;overflow:hidden}
@@ -337,7 +337,8 @@ $("form").addEventListener("submit",async e=>{
   if($("hp").value)return;
   const go=$("go");go.disabled=true;go.textContent="ثانية واحدة...";
   try{
-    await fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name,phone,from,to})});
+    const send=fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name,phone,from,to})}).then(()=>1,()=>1);
+    await Promise.race([send,new Promise(r=>setTimeout(r,2500))]);
     $("form").classList.add("hide");$("thanks").classList.remove("hide");scrollTo({top:$("formcard").offsetTop-10,behavior:"smooth"});
   }catch(err){go.disabled=false;go.textContent="احجز مكاني";$("msg").textContent="حصلت مشكلة في الإرسال، جرّب تاني كمان شوية."}
 });
