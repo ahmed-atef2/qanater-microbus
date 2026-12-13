@@ -305,7 +305,7 @@ footer{text-align:center;font-size:.8rem;color:#5b7780;padding:8px 0 28px}
     <h2>السعر</h2>
     <p style="margin:0">مش عارف السعر؟ اسحب وشوف.</p>
     <div class="curtain" id="curtainbox">
-      <div class="cprice" id="cprice" aria-live="polite"><span class="pnum">1000</span><span class="pcur">ج</span><span class="pper">/ شهر</span></div>
+      <div class="cprice" id="cprice" aria-live="polite"><span class="pnum">40</span><span class="pcur">ج</span><span class="pper">/ يوم</span></div>
       <div class="cveil" id="cveil"><span class="clabel" id="clabel">اسحب عشان تعرف السعر <span class="ar">←</span></span></div>
       <input id="price" type="range" min="0" max="100" value="0" step="1" aria-label="اسحب عشان تعرف السعر" aria-valuetext="مخفي، اسحب لتعرف السعر">
     </div>
@@ -365,7 +365,7 @@ const paintPrice=()=>{
   const fromRight=THUMB/2+(v/100)*(w-THUMB);
   veil.style.width=Math.max(0,w-fromRight)+"px";
   clabel.style.opacity=Math.max(0,1-v/38).toFixed(2);
-  pr.setAttribute("aria-valuetext",v>=90?"1000 جنيه في الشهر":"اسحب لتعرف السعر");
+  pr.setAttribute("aria-valuetext",v>=90?"40 جنيه في اليوم":"اسحب لتعرف السعر");
 };
 pr.addEventListener("input",paintPrice);
 pr.addEventListener("change",paintPrice);
